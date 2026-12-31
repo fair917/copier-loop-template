@@ -49,3 +49,15 @@ uvx copier copy https://github.com/fair917/copier-loop-template.git my-app
 Copier の短縮形（`gh:fair917/copier-loop-template`）は使わないでください。回答ファイルにそのまま記録され、Renovate が更新を見つけられなくなります。
 
 GitHub に置いたら、`scripts/setup-repo.sh <owner/repo>` で自動マージと必須チェックを設定します。
+
+## この例の割り切り
+
+秘密の値（トークンや API キー）を置かずに動くようにしたので、次の点は手作業が残ります。
+実運用では、GitHub App のトークンを使うとまとめて解消できます。
+
+| 手作業が残る点 | 理由 |
+| --- | --- |
+| 配布の PR の CI を、人が承認する | `GITHUB_TOKEN` で作った PR の CI は、承認されるまで動かない |
+| `.github/workflows/` の更新は、手元で `copier update` する | `GITHUB_TOKEN` では、このフォルダを変更できない。拒否されても Renovate の実行は成功扱いになる |
+| Renovate を手で起動する | 定期実行はコメントにしてある |
+| AI のゲートを手元で実行する | GitHub 上で動かすには API キーが要る |
