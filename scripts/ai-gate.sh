@@ -22,7 +22,7 @@ result=$({
   echo "<pull_request>"
   gh pr view "$n" --json title,body,closingIssuesReferences -q '"# \(.title)\n\(.body)\nIssue: \([.closingIssuesReferences[].number])"'
   for i in $(gh pr view "$n" --json closingIssuesReferences -q '.closingIssuesReferences[].number'); do
-    gh issue view "$i" --json title,body,comments -q '"## Issue \(.title)\n\(.body)\n" + ([.comments[].body]|join("\n---\n"))'
+    gh issue view "$i" --json title,body,labels,comments -q '"## Issue \(.title)\nラベル（書き込み権限のある人だけが付けられる）: \([.labels[].name]|join(", "))\n\(.body)\n" + ([.comments[].body]|join("\n---\n"))'
   done
   gh pr diff "$n"
   echo "</pull_request>"
