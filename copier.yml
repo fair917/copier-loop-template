@@ -1,0 +1,34 @@
+_min_copier_version: "9.6.0"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+
+# README は最初の1回だけ配る。以後はプロジェクト側で育てる。
+_exclude:
+  - "{% if _copier_operation == 'update' %}README.md{% endif %}"
+
+project_name:
+  type: str
+  help: プロジェクト名
+
+# デフォルトを付けず、必ず選ばせる。用意したモジュールの存在に気づいてもらうため。
+modules:
+  type: str
+  help: 使うモジュール
+  multiselect: true
+  choices:
+    CI（GitHub Actions）: ci
+    静的解析（PHPStan）: static-analysis
+    AI エージェントへの指示（AGENTS.md）: agent
+  validator: "{% if not modules %}モジュールを1つ以上選んでください{% endif %}"
+
+php_version:
+  type: str
+  help: PHP のバージョン
+  choices: ["8.4", "8.5"]
+  default: "8.4"
+
+phpstan_level:
+  type: int
+  help: PHPStan のレベル
+  default: 5
+  when: "{{ 'static-analysis' in modules }}"

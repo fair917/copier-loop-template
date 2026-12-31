@@ -1,0 +1,24 @@
+# PR が「Closes #番号」で Issue とつながっている間、Issue に「PR対応中」を付ける。
+# 同じ改善に二重で対応するのを防ぐため。
+name: issue-status
+on:
+  pull_request:
+    types: [opened, reopened, edited, closed]
+permissions:
+  issues: write
+  pull-requests: read
+jobs:
+  label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          STATE: ${{ github.event.pull_request.state }}
+        run: |
+          flag=--add-label; [ "$STATE" = closed ] && flag=--remove-label
+          for n in $(gh pr view "$PR" --json closingIssuesReferences -q '.closingIssuesReferences[].number'); do
+            gh issue edit "$n" "$flag" PR対応中
+          done

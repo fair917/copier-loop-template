@@ -1,0 +1,19 @@
+name: 改善をテンプレートに戻す
+description: 導入先で見つけた改善を提案する（書き方は docs/update-rules.md）
+title: "改善: "
+body:
+  - type: input
+    id: source
+    attributes: { label: 元のリポジトリと変更, placeholder: fair917/copier-loop-app-a の PR や コミット }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: 起きたこと }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: 提案する改善 }
+    validations: { required: true }
+  - type: textarea
+    id: layer
+    attributes: { label: 層についての考え, description: 迷っていれば「迷っている」とその理由を書く }

@@ -1,0 +1,32 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # テンプレートからの更新が、途中で失敗したまま main に入るのを防ぐ。
+  template-update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: コンフリクトが残っていない
+        run: "! git grep -nE '^(<<<<<<<|>>>>>>>)( |$)'"
+      # Renovate は copier update が成功すると回答ファイルを書き直す。失敗すると、この目印の行が残る。
+      - name: 更新が最後まで終わっている
+        run: "! grep -n '^#copier updated' .copier-answers.yml"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "{{ php_version }}"
+          coverage: none
+      - run: composer install --no-progress --no-interaction
+{%- if 'static-analysis' in modules %}
+      - run: vendor/bin/phpstan analyse --no-progress
+{%- endif %}
+      - run: php tests/run.php

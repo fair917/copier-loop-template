@@ -1,0 +1,16 @@
+# テンプレートの新しいバージョンを探して、更新の PR を作る。
+# 中身はテンプレート側の renovate-app.yml にあるので、このファイルはほとんど変わらない。
+name: renovate
+on:
+  workflow_dispatch:
+  # 実運用では定期実行にする
+  # schedule:
+  #   - cron: "0 0 * * *"
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  statuses: write
+jobs:
+  renovate:
+    uses: fair917/copier-loop-template/.github/workflows/renovate-app.yml@main
