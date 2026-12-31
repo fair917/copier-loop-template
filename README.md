@@ -43,7 +43,9 @@ flowchart LR
 ## 試す
 
 ```sh
-uvx copier copy gh:fair917/copier-loop-template my-app
+uvx copier copy https://github.com/fair917/copier-loop-template.git my-app
 ```
+
+Copier の短縮形（`gh:fair917/copier-loop-template`）は使わないでください。回答ファイルにそのまま記録され、Renovate が更新を見つけられなくなります。
 
 GitHub に置いたら、`scripts/setup-repo.sh <owner/repo>` で自動マージと必須チェックを設定します。
