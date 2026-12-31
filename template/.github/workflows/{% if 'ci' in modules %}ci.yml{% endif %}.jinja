@@ -10,6 +10,7 @@ jobs:
   # テンプレートからの更新が、途中で失敗したまま main に入るのを防ぐ。
   template-update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: コンフリクトが残っていない
@@ -19,6 +20,7 @@ jobs:
         run: "! grep -n '^#copier updated' .copier-answers.yml"
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
